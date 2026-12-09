@@ -16,6 +16,7 @@ DATA_DIR = BASE_DIR / "data"
 CONFIG_FILE = BASE_DIR / "config.json"
 VERSION_FILE = BASE_DIR / "VERSION"
 BACKUP_STATE_FILE = DATA_DIR / "backup_state.json"
+MAX_GENERATION_REQUEST_LIMIT = 28
 
 DEFAULT_BACKUP_INCLUDE = {
     "config": True,
@@ -600,8 +601,10 @@ class ConfigStore:
         next_data.update(dict(data or {}))
         if "generation_request_limit" in data:
             limit = data["generation_request_limit"]
-            if type(limit) is not int or not 1 <= limit <= 32:
-                raise ValueError("generation_request_limit 必须为 1 到 32 的整数")
+            if type(limit) is not int or not 1 <= limit <= MAX_GENERATION_REQUEST_LIMIT:
+                raise ValueError(
+                    f"generation_request_limit 必须为 1 到 {MAX_GENERATION_REQUEST_LIMIT} 的整数"
+                )
         if "model_aliases" in data:
             next_data["model_aliases"] = normalize_model_aliases(data["model_aliases"])
         if "backup" in next_data:
@@ -632,7 +635,7 @@ class ConfigStore:
     @property
     def generation_request_limit(self) -> int:
         value = self.data.get("generation_request_limit", 16)
-        return value if type(value) is int and 1 <= value <= 32 else 16
+        return value if type(value) is int and 1 <= value <= MAX_GENERATION_REQUEST_LIMIT else 16
 
     def get_model_aliases(self) -> dict[str, str]:
         try:

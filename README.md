@@ -370,4 +370,4 @@ curl http://localhost:8000/v1/responses \
 
 启动时读取后台 HTML 和静态文件，普通页面请求无需等待出图使用的线程池。部署新的前端文件后需要重启服务。
 
-同步生成接口默认最多同时处理 16 个请求，包括图片、Chat Completions、Responses、Messages 和 Search。超出时返回 HTTP 429、`Retry-After: 5` 及错误码 `generation_concurrency_limit`。流式请求结束后才释放名额。此上限按请求数计算，覆盖管理员密钥发起的生成请求。可通过管理员设置接口更新整数 `generation_request_limit`（1–32）。网页异步图像任务使用原有队列。
+同步生成接口默认最多同时处理 16 个请求，包括图片、Chat Completions、Responses、Messages 和 Search。超出时返回 HTTP 429、`Retry-After: 5` 及错误码 `generation_concurrency_limit`。流式请求结束后才释放名额。此上限按请求数计算，覆盖管理员密钥发起的生成请求。可通过管理员设置接口更新整数 `generation_request_limit`。网页异步图像任务使用原有队列。
