@@ -1,0 +1,73 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+web_dist
+# Virtual environments
+.venv
+.idea
+data
+config.json
+edit
+
+docker-compose-local.yml
+
+.claude/settings.local.json
+
+# Environment variables
+.env
+.env.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Git cache
+git_cache/
+
+# 调试/测试输出目录
+loginwithpassword_*/
+logwithemailverifycode_*/
+test_batch_output/
+# Local deployment and runtime
+/.runtime/
+/.codex/
+/chatgpt2api.service
+/web/out/
+/web/.next/
+/web/node_modules/
+node_modules/
+.next/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+logs/
+*.log
+*.log.*
+*.pid
+*.sock
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.sql
+/.env.*
+!/.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+*.bak
+*.backup
+*.backup-*
+/web_dist.new/
+/web_dist.backup*/
+/.admin-deploy.*/
